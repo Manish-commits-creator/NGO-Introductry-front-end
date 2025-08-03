@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help Together - NGO</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #34495e;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    nav a:hover, nav a.active {
+      background-color: #1abc9c;
+    }
+
+    section {
+      display: none;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .volunteer form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .volunteer input, .volunteer textarea {
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .volunteer button {
+      padding: 10px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .volunteer button:hover {
+      background-color: #27ae60;
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        padding: 10px;
+        border-top: 1px solid #1abc9c;
+      }
+
+      section {
+        padding: 20px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Help Together - NGO</h1>
+    <p>Working for a better tomorrow</p>
+  </header>
+
+  <nav>
+    <a class="tab active" data-page="home">Home</a>
+    <a class="tab" data-page="about">About Us</a>
+    <a class="tab" data-page="volunteer">Volunteer</a>
+  </nav>
+
+  <section id="home" class="active">
+    <h2>Basti Ki Pathshala Foundation</h2>
+    <p>Empowering Education Empowering Community</p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Founded in 2015, Help Together has impacted over 10,000 lives. Our volunteers work tirelessly to ensure no one is left behind. We believe in the power of community and compassion.</p>
+  </section>
+
+  <section id="volunteer" class="volunteer">
+    <h2>Become a Volunteer</h2>
+    <form>
+      <input name="name" placeholder="Your Full Name" required>
+      <input type="email" name="email" placeholder="Your Email Address" required>
+      <input name="phone" placeholder="Phone Number">
+      <textarea name="message" rows="4" placeholder="Why do you want to volunteer?" required></textarea>
+      <button type="submit">Submit Application</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Help Together NGO. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const sections = document.querySelectorAll("section");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        // Remove active class from tabs
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        // Hide all sections
+        sections.forEach(sec => sec.classList.remove("active"));
+
+        // Show selected section
+        const page = tab.getAttribute("data-page");
+        document.getElementById(page).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
